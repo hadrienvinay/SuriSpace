@@ -122,3 +122,68 @@ model Book {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+model Film {
+  id        Int      @id @default(autoincrement())
+  title     String
+  director  String
+  date      String
+  dateSeen  String
+  type      String   @default("FILM")
+  rating    Int?
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Album {
+  id        Int      @id @default(autoincrement())
+  title     String
+  artist    String
+  date      String
+  dateHeard String
+  genre     String?
+  rating    Int?
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Channel {
+  id          Int      @id @default(autoincrement())
+  name        String
+  url         String
+  category    String   @default("AUTRE")
+  description String?
+  rating      Int?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Website {
+  id          Int      @id @default(autoincrement())
+  name        String
+  url         String
+  category    String   @default("AUTRE")
+  description String?
+  rating      Int?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Place {
+  id        Int      @id @default(autoincrement())
+  name      String
+  country   String
+  countryCode String?
+  type      String   @default("VILLE")
+  lat       Float
+  lng       Float
+  year      Int?
+  notes     String?
+  favorite  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

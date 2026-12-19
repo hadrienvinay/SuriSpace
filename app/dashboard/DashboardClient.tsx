@@ -111,6 +111,13 @@ export interface DashboardProps {
   messageCount:     number;
   bookCount:        number;
   actionCount:      number;
+  placeCount:       number;
+  countryCount:     number;
+  filmCount:        number;
+  serieCount:       number;
+  albumCount:       number;
+  channelCount:     number;
+  websiteCount:     number;
   moocCount:        number;
   pageCount:        number;
   componentCount:   number;
@@ -151,6 +158,57 @@ function IconMoocCap({ size = 26 }: { size?: number }) {
   );
 }
 
+function GlobeIcon({ size = 26 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.4" fill="currentColor" fillOpacity="0.1" />
+      <ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M3.5 9h17M3.5 15h17" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function FilmIcon({ size = 26 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2.5" y="4.5" width="19" height="15" rx="2" stroke="currentColor" strokeWidth="1.4" fill="currentColor" fillOpacity="0.1" />
+      <path d="M7 4.5v15M17 4.5v15" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function MusicIcon({ size = 26 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M9 18V5.5l11-2v12" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <ellipse cx="6.5" cy="18" rx="2.5" ry="2.2" stroke="currentColor" strokeWidth="1.4" fill="currentColor" fillOpacity="0.15" />
+      <ellipse cx="17.5" cy="15.5" rx="2.5" ry="2.2" stroke="currentColor" strokeWidth="1.4" fill="currentColor" fillOpacity="0.15" />
+    </svg>
+  );
+}
+
+function YoutubeIcon({ size = 26 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="5" width="20" height="14" rx="4" stroke="currentColor" strokeWidth="1.4" fill="currentColor" fillOpacity="0.1" />
+      <path d="M10 9.2l5 2.8-5 2.8V9.2z" fill="currentColor" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function BrowserIcon({ size = 26 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2.5" y="4" width="19" height="16" rx="2.5" stroke="currentColor" strokeWidth="1.4" fill="currentColor" fillOpacity="0.1" />
+      <path d="M2.5 8.5h19" stroke="currentColor" strokeWidth="1.3" />
+      <circle cx="5.6" cy="6.25" r="0.75" fill="currentColor" />
+      <circle cx="8.1" cy="6.25" r="0.75" fill="currentColor" />
+      <circle cx="10.6" cy="6.25" r="0.75" fill="currentColor" />
+    </svg>
+  );
+}
+
 const QuillIconStat = (p: { size?: number }) => <QuillIcon {...p} uid="ds" />;
 const QuillIconKb   = (p: { size?: number }) => <QuillIcon {...p} uid="dk" />;
 const BookIconStat  = (p: { size?: number }) => <BookIcon  {...p} uid="ds" />;
@@ -183,7 +241,8 @@ function IconCalendar()  { return <svg width="14" height="14" viewBox="0 0 16 16
 export default function DashboardClient({
   messages, links: initialLinks, projects: initialProjects,
   articleCount, projectCount, messageCount, bookCount,
-  actionCount, moocCount,
+  actionCount, placeCount, countryCount, filmCount, serieCount,
+  albumCount, channelCount, websiteCount, moocCount,
   pageCount, componentCount, apiRouteCount, prismaModelCount, dataFileCount, totalDataLines,
   daysSinceCreation, knowledgeBase,
 }: DashboardProps) {
@@ -246,6 +305,36 @@ export default function DashboardClient({
       gradient: 'from-violet-600/20 to-purple-600/20', border: 'border-violet-500/30',
       accent: 'text-violet-300', glow: '#A78BFA', accentHex: '#A78BFA',
     },
+    {
+      href: '/dashboard/films', Icon: FilmIcon, label: 'Films & Séries',
+      desc: "Ce que j'ai regardé", badge: filmCount + serieCount, badgeLabel: 'titres',
+      gradient: 'from-pink-600/20 to-rose-600/20', border: 'border-pink-500/30',
+      accent: 'text-pink-300', glow: '#F472B6', accentHex: '#F472B6',
+    },
+    {
+      href: '/dashboard/musique', Icon: MusicIcon, label: 'Musique',
+      desc: 'Albums écoutés', badge: albumCount, badgeLabel: 'albums',
+      gradient: 'from-orange-600/20 to-amber-600/20', border: 'border-orange-500/30',
+      accent: 'text-orange-300', glow: '#FB923C', accentHex: '#FB923C',
+    },
+    {
+      href: '/dashboard/youtube', Icon: YoutubeIcon, label: 'Chaînes YouTube',
+      desc: 'Mes chaînes suivies', badge: channelCount, badgeLabel: 'chaînes',
+      gradient: 'from-red-600/20 to-rose-600/20', border: 'border-red-500/30',
+      accent: 'text-red-300', glow: '#F87171', accentHex: '#F87171',
+    },
+    {
+      href: '/dashboard/sites', Icon: BrowserIcon, label: 'Sites Internet',
+      desc: 'Mes sites favoris', badge: websiteCount, badgeLabel: 'sites',
+      gradient: 'from-sky-600/20 to-cyan-600/20', border: 'border-sky-500/30',
+      accent: 'text-sky-300', glow: '#38BDF8', accentHex: '#38BDF8',
+    },
+    {
+      href: '/dashboard/monde', Icon: GlobeIcon, label: 'Monde',
+      desc: 'Carte de mes voyages', badge: placeCount, badgeLabel: 'lieux',
+      gradient: 'from-emerald-600/20 to-teal-600/20', border: 'border-emerald-500/30',
+      accent: 'text-emerald-300', glow: '#34D399', accentHex: '#34D399',
+    },
   ];
 
   type ContentStat = {
@@ -260,6 +349,12 @@ export default function DashboardClient({
     { label: 'Messages',      value: messageCount,     Icon: null,         color: '#F472B6', bg: 'rgba(244,114,182,0.08)', border: 'rgba(244,114,182,0.2)'  },
     { label: 'Positions',     value: actionCount,      Icon: BarChartIcon, color: '#10B981', bg: 'rgba(16,185,129,0.08)',  border: 'rgba(16,185,129,0.2)'   },
     { label: 'MOOCs',         value: moocCount,        Icon: IconMoocCap,  color: '#22D3EE', bg: 'rgba(34,211,238,0.08)',  border: 'rgba(34,211,238,0.2)'   },
+    { label: 'Pays visités',  value: countryCount,     Icon: GlobeIcon,    color: '#34D399', bg: 'rgba(52,211,153,0.08)',  border: 'rgba(52,211,153,0.2)'   },
+    { label: 'Films',         value: filmCount,        Icon: FilmIcon,     color: '#F472B6', bg: 'rgba(244,114,182,0.08)', border: 'rgba(244,114,182,0.2)'  },
+    { label: 'Séries',        value: serieCount,       Icon: FilmIcon,     color: '#22D3EE', bg: 'rgba(34,211,238,0.08)',  border: 'rgba(34,211,238,0.2)'   },
+    { label: 'Albums',        value: albumCount,       Icon: MusicIcon,    color: '#FB923C', bg: 'rgba(251,146,60,0.08)',  border: 'rgba(251,146,60,0.2)'   },
+    { label: 'Chaînes YT',    value: channelCount,     Icon: YoutubeIcon,  color: '#F87171', bg: 'rgba(248,113,113,0.08)', border: 'rgba(248,113,113,0.2)'  },
+    { label: 'Sites',         value: websiteCount,     Icon: BrowserIcon,  color: '#38BDF8', bg: 'rgba(56,189,248,0.08)',  border: 'rgba(56,189,248,0.2)'   },
   ];
 
   const anatomyStats = [

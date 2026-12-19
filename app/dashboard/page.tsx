@@ -11,6 +11,12 @@ export default async function Dashboard() {
     messageCount,
     actionCount,
     projects,
+    places,
+    filmCount,
+    serieCount,
+    albumCount,
+    channelCount,
+    websiteCount,
   ] = await Promise.all([
     prisma.message.findMany(),
     prisma.link.findMany(),
@@ -22,7 +28,19 @@ export default async function Dashboard() {
       orderBy: { createdAt: 'desc' },
       select: { id: true, title: true, siteUrl: true, siteUrlPublic: true, link: true, tags: true },
     }),
+    prisma.place.findMany({ select: { country: true, countryCode: true } }),
+    prisma.film.count({ where: { type: 'FILM' } }),
+    prisma.film.count({ where: { type: 'SERIE' } }),
+    prisma.album.count(),
+    prisma.channel.count(),
+    prisma.website.count(),
   ]);
+
+  // Un seul aller-retour : le compte se déduit du tableau.
+  const placeCount   = places.length;
+  const countryCount = new Set(
+    places.map(p => p.countryCode || p.country).filter(Boolean)
+  ).size;
 
   const daysSinceCreation = Math.floor(
     (Date.now() - new Date('2026-01-24').getTime()) / 86_400_000
@@ -50,11 +68,18 @@ export default async function Dashboard() {
     messageCount,
     bookCount,
     actionCount,
+    placeCount,
+    countryCount,
+    filmCount,
+    serieCount,
+    albumCount,
+    channelCount,
+    websiteCount,
     moocCount:        3,
-    pageCount:        74,
-    componentCount:   46,
-    apiRouteCount:    21,
-    prismaModelCount: 10,
+    pageCount:        75,
+    componentCount:   48,
+    apiRouteCount:    24,
+    prismaModelCount: 11,
     dataFileCount:    10,
     totalDataLines:   7811,
     daysSinceCreation,
