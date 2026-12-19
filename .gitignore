@@ -46,3 +46,6 @@ next-env.d.ts
 
 SEARCHAPI_SETUP.md
 docs/
+
+# design backups (old page versions kept locally, not tracked)
+*.classic.tsx
